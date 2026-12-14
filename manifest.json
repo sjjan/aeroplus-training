@@ -1,6 +1,6 @@
 {
   "name": "AeroPlus Training",
-  "short_name": "AP Training",
+  "short_name": "Training",
   "description": "Flight training progress: syllabi, lessons and objectives",
   "start_url": "./",
   "scope": "./",
