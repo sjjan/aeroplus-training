@@ -296,7 +296,7 @@ table.rep td.n{text-align:right;font-variant-numeric:tabular-nums}
                start/end, hours, icaos, wind, clouds, visibility, turbulence, aircraft)
    This version runs on sample data stored on the device.
    ===================================================================== */
-const APP_VERSION = "2026-12-14 e";
+const APP_VERSION = "2026-12-14 f";
 const LS="aeroplus_training_v1";
 const LOCALE="en-GB";
 const pad=n=>String(n).padStart(2,"0");
@@ -628,7 +628,7 @@ function exportCsv(){
 /* ---------------- Settings ---------------- */
 function vSettings(){ const me=ME();
   return `<div class="card"><h2>Account</h2><div class="kv"><span class="k">Name</span><span class="v">${esc(me.name)}</span></div><div class="kv"><span class="k">Roles</span><span class="v">${me.roles.map(r=>r[0].toUpperCase()+r.slice(1)).join(", ")}</span></div></div>
-    <div class="card"><h2>App</h2><div class="kv"><span class="k">Status</span><span class="v">Online</span></div><div class="kv"><span class="k">App version</span><span class="v">${APP_VERSION}</span></div>
+    <div class="card"><h2>App</h2><div class="kv"><span class="k">Status</span><span class="v">Online</span></div><div class="kv"><span class="k">App version</span><span class="v">${APP_VERSION}</span></div><div class="kv"><span class="k">Copyright</span><span class="v">© ${new Date().getFullYear()} Wilddog Adventures B.V.</span></div>
     <button class="btn sec" style="margin-top:12px" onclick="resetDemo()">Reset sample data</button></div>
     <div class="card"><button class="btn ghost" onclick="logout()">Sign out</button></div>`; }
 async function resetDemo(){ if(!(await ask("Reset sample data?","All lessons you graded on this device are replaced by the original sample data.","Reset"))) return; const u=DB.user; DB=seed(); DB.user=u; save(); go("home"); toast("Sample data restored"); }
